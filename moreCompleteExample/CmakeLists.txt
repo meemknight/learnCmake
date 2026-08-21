@@ -3,12 +3,11 @@ cmake_minimum_required(VERSION 3.13)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Release>:Release>")
 
-add_subdirectory("thirdParty/profilerLib")
-add_subdirectory("thirdParty/safeSave")
-
-
 project(main1)
 set(CMAKE_CXX_STANDARD 17)
+
+add_subdirectory("thirdParty/profilerLib")
+add_subdirectory("thirdParty/safeSave")
 
 # we define MY_SOURCES to be a list of all the source files for my project
 file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
